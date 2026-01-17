@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ClassifierKit</title>
+    <!-- icon -->
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;700;900&amp;family=Roboto+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1a242d",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["Roboto Mono", "monospace"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white font-display overflow-x-hidden min-h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e7eb] dark:border-b-[#283039] px-6 py-3 bg-surface-light dark:bg-surface-dark sticky top-0 z-50">
+        <div class="flex items-center gap-4 text-[#111418] dark:text-white">
+            <div class="size-8 flex items-center justify-center bg-primary/10 rounded-lg overflow-hidden">
+                <img src="{{ url_for('static', filename='favicon.ico') }}" class="w-6 h-6 object-contain" alt="Logo">
+            </div>
+            <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">ClassifierKit</h2>
+
+            <div class="flex items-center gap-3 ml-4 border-l border-gray-300 dark:border-gray-700 pl-4">
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/metin-oztas/" target="_blank"
+                    class="text-[#637588] hover:text-[#0a66c2] transition-colors" title="LinkedIn">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                </a>
+                <!-- GitHub -->
+                <a href="https://github.com/metinoztas" target="_blank"
+                    class="text-[#637588] hover:text-white transition-colors" title="GitHub">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-2.132 1.03-2.881-.103-.253-.447-1.365.099-2.839 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.479.202 2.59.1 2.839.64.749 1.029 1.788 1.029 2.881 0 3.849-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex flex-col lg:flex-row h-[calc(100vh-64px)] overflow-hidden">
+        <!-- Left Sidebar: Upload & Logs -->
+        <aside
+            class="w-full lg:w-[360px] flex flex-col border-r border-[#e5e7eb] dark:border-[#283039] bg-surface-light dark:bg-surface-dark overflow-y-auto">
+            <!-- Upload Section -->
+            <div class="p-6 border-b border-[#e5e7eb] dark:border-[#283039]">
+                <h3 class="text-sm font-bold text-[#637588] dark:text-[#9dabb9] mb-4 uppercase tracking-wider">Veri Seti
+                    Yükle</h3>
+
+                <!-- Hidden Form for Upload -->
+                <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" id="fileInput" class="hidden" style="display:none;"
+                        onchange="document.getElementById('uploadForm').submit()">
+                </form>
+
+                <div class="relative group cursor-pointer" onclick="document.getElementById('fileInput').click()">
+                    <div
+                        class="border-2 border-dashed border-[#d1d5db] dark:border-[#3e4a56] group-hover:border-primary group-hover:bg-primary/5 rounded-xl p-8 flex flex-col items-center justify-center transition-all duration-200">
+                        <div
+                            class="size-12 bg-[#f3f4f6] dark:bg-[#283039] rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <span
+                                class="material-symbols-outlined text-[#637588] dark:text-[#9dabb9] group-hover:text-primary">cloud_upload</span>
+                        </div>
+                        <p class="text-sm font-medium text-center mb-1">CSV</p>
+                        <p class="text-xs text-[#637588] dark:text-[#9dabb9] text-center">Dosyayı buraya sürükleyin veya
+                            tıklayın</p>
+                    </div>
+                </div>
+
+                {% if filename %}
+                <div class="mt-6">
+                    <div
+                        class="flex items-center gap-3 p-3 bg-[#f3f4f6] dark:bg-[#1e2732] rounded-lg border border-transparent hover:border-[#d1d5db] dark:hover:border-[#3e4a56] transition-colors cursor-pointer group">
+                        <div
+                            class="size-8 bg-green-500/20 text-green-500 rounded flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-[18px]">description</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium truncate">{{ filename }}</p>
+                            <p class="text-xs text-[#637588] dark:text-[#9dabb9]">Yüklendi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Configuration Section -->
+                <div
+                    class="mt-6 p-4 bg-surface-light dark:bg-[#1e2732] rounded-xl border border-[#e5e7eb] dark:border-[#283039]">
+                    <h4 class="text-sm font-bold mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-primary">tune</span>
+                        Analiz Ayarları
+                    </h4>
+
+                    <div class="space-y-4">
+                        <!-- Target Column Selection -->
+                        <div>
+                            <label class="block text-xs font-medium text-[#637588] dark:text-[#9dabb9] mb-1">Hedef Kolon
+                                (Tahmin Edilecek)</label>
+                            <select id="targetCol"
+                                class="w-full bg-[#f3f4f6] dark:bg-[#111418] border border-[#d1d5db] dark:border-[#3e4a56] rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                                {% if columns %}
+                                <option value="" disabled selected>Kolon seçiniz...</option>
+                                {% for col in columns %}
+                                <option value="{{ col }}">{{ col }}</option>
+                                {% endfor %}
+                                {% else %}
+                                <option value="" disabled>Dosya okunamadı veya kolon yok</option>
+                                {% endif %}
+                            </select>
+                        </div>
+
+                        <!-- Drop Columns Selection (New) -->
+                        <div>
+                            <label class="block text-xs font-medium text-[#637588] dark:text-[#9dabb9] mb-1">Silinecek
+                                Kolonlar (Bozuk/Gereksiz)</label>
+                            <div
+                                class="h-32 overflow-y-auto bg-[#f3f4f6] dark:bg-[#111418] border border-[#d1d5db] dark:border-[#3e4a56] rounded-lg p-2">
+                                {% if columns %}
+                                {% for col in columns %}
+                                <label
+                                    class="flex items-center gap-2 p-1 hover:bg-gray-200 dark:hover:bg-gray-800 rounded cursor-pointer">
+                                    <input type="checkbox" name="dropCols" value="{{ col }}"
+                                        class="rounded text-primary focus:ring-primary border-gray-300 dark:border-gray-600">
+                                    <span class="text-xs">{{ col }}</span>
+                                </label>
+                                {% endfor %}
+                                {% else %}
+                                <div class="text-xs opacity-50 p-1">Kolon yok</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Create Charts Checkbox -->
+                        <div class="mt-4 pt-4 border-t border-[#e5e7eb] dark:border-[#3e4a56]">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="createCharts" checked
+                                    class="rounded text-primary focus:ring-primary border-gray-300 dark:border-gray-600 bg-[#f3f4f6] dark:bg-[#111418] w-5 h-5">
+                                <div>
+                                    <span class="block text-sm font-medium text-[#111418] dark:text-white">Detaylı
+                                        Grafikleri Oluştur</span>
+                                    <span class="block text-xs text-[#637588] dark:text-[#9dabb9]">İşlem süresini
+                                        uzatabilir.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Start Analysis Button (JS controlled) -->
+                <button id="startBtn" onclick="startAnalysis()" {% if not filename %}disabled{% endif %}
+                    class="w-full mt-4 bg-primary hover:bg-primary/90 text-white h-10 rounded-lg text-sm font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    <span id="btnText">Sınıflandırma Analizini Başlat</span>
+                </button>
+
+            </div>
+            <!-- Terminal Logs -->
+            <div class="flex-none flex flex-col p-6 h-[400px] overflow-hidden">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-bold text-[#637588] dark:text-[#9dabb9] uppercase tracking-wider">İşlem
+                        Logları</h3>
+                    <span id="statusIndicator" class="flex h-2 w-2 rounded-full bg-gray-500"></span>
+                </div>
+                <div id="logTerminal"
+                    class="bg-[#111418] rounded-lg p-4 flex-1 font-mono text-xs text-[#9dabb9] overflow-y-auto custom-scrollbar border border-[#283039]">
+                    <div class="space-y-1.5" id="logContent">
+                        {% if logs %}
+                        {% for log in logs %}
+                        <div class="flex gap-2"><span class="text-[#637588]">></span><span class="text-white">{{ log
+                                }}</span></div>
+                        {% endfor %}
+                        {% else %}
+                        <div class="flex gap-2"><span class="text-[#637588]">[Sistem]</span><span
+                                class="text-white">Hazır. Dosya bekleniyor.</span></div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content: Dashboard -->
+        <div class="flex-1 flex flex-col overflow-y-auto bg-background-light dark:bg-background-dark p-6 lg:p-10">
+            <!-- Processing State (Hidden by default) -->
+            <div id="processingState" class="hidden h-full flex flex-col items-center justify-center text-center">
+                <div class="size-20 border-4 border-primary/30 border-t-primary rounded-full animate-spin mb-6"></div>
+                <h2 class="text-2xl font-bold mb-2">Veri Analizi Yapılıyor...</h2>
+                <p class="text-[#637588] dark:text-[#9dabb9] max-w-md">Veri setiniz işleniyor, grafikler oluşturuluyor
+                    ve en iyi model belirleniyor. Lütfen işlem loglarını takip edin.</p>
+            </div>
+
+            {% if analysis_done %}
+            <div id="resultsArea" class="flex flex-col gap-8 max-w-[1200px] mx-auto w-full">
+                <!-- Page Header inside Content -->
+                <div class="flex justify-between items-end">
+                    <div class="flex flex-col gap-2">
+                        <h1 class="text-3xl font-bold tracking-tight">Analiz Sonuçları</h1>
+                        <p class="text-[#637588] dark:text-[#9dabb9]">Model performansı ve önerileriniz hazır.</p>
+                    </div>
+                    <!-- Link to Visualizations Page -->
+                    <a href="/visualizations" target="_blank"
+                        class="bg-[#f3f4f6] dark:bg-[#283039] hover:bg-[#e5e7eb] dark:hover:bg-[#3e4a56] text-[#111418] dark:text-white px-5 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 border border-[#e5e7eb] dark:border-[#3e4a56]">
+                        <span class="material-symbols-outlined text-[18px]">bar_chart</span>
+                        Grafikleri İncele
+                    </a>
+                </div>
+
+                <!-- Recommendation Hero Card -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div
+                        class="md:col-span-2 relative overflow-hidden rounded-xl bg-surface-light dark:bg-surface-dark border border-primary/30 p-6 shadow-sm">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <span class="material-symbols-outlined text-[120px] text-primary">emoji_events</span>
+                        </div>
+                        <div class="relative z-10">
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4">
+                                <span class="material-symbols-outlined text-[16px]">verified</span>
+                                Önerilen Model
+                            </div>
+                            <h2 class="text-2xl font-bold mb-2">{{ results.best_model_name }}</h2>
+                            <p class="text-[#637588] dark:text-[#9dabb9] mb-6 max-w-lg">Veri setiniz için en yüksek
+                                performansı gösteren algoritma seçildi.</p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="/download_model"
+                                    class="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg text-sm font-bold transition-colors shadow-lg shadow-primary/20 flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px]">download</span>
+                                    Modeli İndir (.pkl)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Key Metrics Card -->
+                    <div
+                        class="rounded-xl bg-surface-light dark:bg-surface-dark border border-[#e5e7eb] dark:border-[#283039] p-6 shadow-sm flex flex-col justify-between">
+                        <h3 class="font-bold text-base uppercase tracking-wider mb-4 flex items-center justify-between">
+                            Model Performansı
+                            {% if results.test_metrics %}
+                            <span
+                                class="text-xs normal-case bg-green-500/10 text-green-500 px-2 py-0.5 rounded border border-green-500/20">Test
+                                (Unseen) Verisi</span>
+                            {% else %}
+                            <span
+                                class="text-xs normal-case bg-yellow-500/10 text-yellow-500 px-2 py-0.5 rounded border border-yellow-500/20">Eğitim
+                                (CV) Verisi</span>
+                            {% endif %}
+                        </h3>
+
+                        {% set display_metrics = results.test_metrics if results.test_metrics else results.metrics %}
+
+                        <div class="space-y-6">
+                            {% if results.task_type == 'Classification' %}
+                            <!-- Classification Metrics -->
+                            <div>
+                                <div class="flex justify-between items-end mb-1">
+                                    <span class="text-sm font-medium">Doğruluk (Accuracy)</span>
+                                    <span class="text-xl font-bold text-green-500">%{{ (display_metrics.Accuracy * 100)
+                                        | round(2) }}</span>
+                                </div>
+                                <div class="w-full bg-[#f3f4f6] dark:bg-[#283039] rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full"
+                                        style="width: {{ display_metrics.Accuracy * 100 }}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-end mb-1">
+                                    <span class="text-sm font-medium">F1 Score</span>
+                                    <span class="text-xl font-bold text-primary">{{ display_metrics.F1 | round(4)
+                                        }}</span>
+                                </div>
+                                <div class="w-full bg-[#f3f4f6] dark:bg-[#283039] rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full"
+                                        style="width: {{ display_metrics.F1 * 100 }}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-end mb-1">
+                                    <span class="text-sm font-medium">Kappa</span>
+                                    <span class="text-xl font-bold text-[#637588] dark:text-[#9dabb9]">{{
+                                        display_metrics.Kappa | round(4) }}</span>
+                                </div>
+                            </div>
+                            {% else %}
+                            <!-- Regression Metrics -->
+                            <div>
+                                <div class="flex justify-between items-end mb-1">
+                                    <span class="text-sm font-medium">R2 Score</span>
+                                    <span class="text-xl font-bold text-green-500">{{ display_metrics.R2 | round(4)
+                                        }}</span>
+                                </div>
+                                <div class="w-full bg-[#f3f4f6] dark:bg-[#283039] rounded-full h-2">
+                                    <!-- R2 can be negative, so we clamp for width visual or just show full width/none -->
+                                    <div class="bg-green-500 h-2 rounded-full"
+                                        style="width: {{ (display_metrics.R2 * 100) if display_metrics.R2 > 0 else 0 }}%">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-end mb-1">
+                                    <span class="text-sm font-medium">MAE (Ort. Mutlak Hata)</span>
+                                    <span class="text-xl font-bold text-primary">{{ display_metrics.MAE | round(2)
+                                        }}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-end mb-1">
+                                    <span class="text-sm font-medium">MSE (Ort. Kare Hata)</span>
+                                    <span class="text-xl font-bold text-[#637588] dark:text-[#9dabb9]">{{
+                                        display_metrics.MSE | round(2) }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Target Distribution Grid (Feature Importance Removed) -->
+                <div class="grid grid-cols-1 gap-6 mb-6">
+
+                    <!-- Target Distribution (Graph) -->
+                    <div class="rounded-xl bg-[#1e2732] border border-[#283039] p-4 shadow-sm flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-bold text-white text-base">Hedef Değişken Dağılımı</h3>
+                            <div class="flex items-center gap-2 text-[10px]">
+                                <div class="flex items-center gap-1">
+                                    <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                                    <span class="text-[#9ca3af]">Tahmin</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <div class="w-2 h-2 rounded-full bg-[#637588]"></div>
+                                    <span class="text-[#9ca3af]">Gerçek</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 flex items-center justify-center w-full min-h-[220px]">
+                            {% if results.target_distribution_plot %}
+                            <img src="{{ url_for('static', filename=results.target_distribution_plot) }}"
+                                class="max-w-full h-auto rounded max-h-[220px] object-contain">
+                            {% else %}
+                            <span class="text-[#9ca3af] opacity-50 text-sm">Grafik oluşturulamadı</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Section (Moved Down) -->
+                {% if results.leaderboard %}
+                <div
+                    class="rounded-xl bg-surface-light dark:bg-surface-dark border border-[#e5e7eb] dark:border-[#283039] overflow-hidden shadow-sm">
+                    <div
+                        class="px-6 py-4 border-b border-[#e5e7eb] dark:border-[#283039] flex justify-between items-center">
+                        <h3 class="font-bold text-base">Model Karşılaştırma Tablosu (Leaderboard)</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-[#637588] dark:text-[#9dabb9]">
+                            <thead class="bg-[#f9fafb] dark:bg-[#111418] text-xs uppercase font-semibold">
+                                <tr>
+                                    <th class="px-6 py-3">Algoritma</th>
+                                    {% if results.task_type == 'Classification' %}
+                                    <th class="px-6 py-3">Accuracy</th>
+                                    <th class="px-6 py-3">AUC</th>
+                                    <th class="px-6 py-3">Recall</th>
+                                    <th class="px-6 py-3">Precision</th>
+                                    <th class="px-6 py-3">F1</th>
+                                    <th class="px-6 py-3">Kappa</th>
+                                    {% else %}
+                                    <th class="px-6 py-3">R2</th>
+                                    <th class="px-6 py-3">MAE</th>
+                                    <th class="px-6 py-3">MSE</th>
+                                    <th class="px-6 py-3">RMSE</th>
+                                    <th class="px-6 py-3">RMSLE</th>
+                                    <th class="px-6 py-3">MAPE</th>
+                                    {% endif %}
+                                    <th class="px-6 py-3">Süre (sn)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#e5e7eb] dark:divide-[#283039]">
+                                {% for model in results.leaderboard %}
+                                <tr
+                                    class="hover:bg-[#f9fafb] dark:hover:bg-[#1a242d] {% if model.id == results.best_model_id %} bg-primary/5 dark:bg-primary/10 {% endif %}">
+                                    <td
+                                        class="px-6 py-4 font-medium text-[#111418] dark:text-white flex items-center gap-2">
+                                        {% if model.id == results.best_model_id %}
+                                        <span
+                                            class="material-symbols-outlined text-green-500 text-[18px]">emoji_events</span>
+                                        {% endif %}
+                                        {{ model.name }}
+                                    </td>
+
+                                    {% if results.task_type == 'Classification' %}
+                                    <td class="px-6 py-4 font-bold">{{ model.metrics.Accuracy }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.AUC }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.Recall }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.Prec }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.F1 }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.Kappa }}</td>
+                                    {% else %}
+                                    <td class="px-6 py-4 font-bold">{{ model.metrics.R2 }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.MAE }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.MSE }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.RMSE }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.RMSLE }}</td>
+                                    <td class="px-6 py-4">{{ model.metrics.MAPE }}</td>
+                                    {% endif %}
+
+                                    <td class="px-6 py-4">{{ model.metrics.TT }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+                {% else %}
+                <!-- Placeholder content before analysis -->
+                <div id="placeholderArea" class="flex items-center justify-center h-full text-[#637588]">
+                    <div class="text-center">
+                        <span class="material-symbols-outlined text-[64px] mb-4">analytics</span>
+                        <p class="text-lg">Analiz sonuçlarını görmek için veri yükleyip "Analizi Başlat" butonuna basın.
+                        </p>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+    </main>
+
+    <script>
+        // NEW: Handle interactions between Drop Cols and Target Col
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropCheckboxes = document.getElementsByName('dropCols');
+            const targetSelect = document.getElementById('targetCol');
+
+            function updateTargetOptions() {
+                const dropped = [];
+                for (const box of dropCheckboxes) {
+                    if (box.checked) dropped.push(box.value);
+                }
+
+                // Update Select Options
+                for (const option of targetSelect.options) {
+                    if (dropped.includes(option.value)) {
+                        option.disabled = true;
+                        if (option.selected) {
+                            targetSelect.value = ""; // Reset selection if it became invalid
+                        }
+                    } else {
+                        option.disabled = false;
+                    }
+                }
+            }
+
+            // Attach listeners
+            for (const box of dropCheckboxes) {
+                box.addEventListener('change', updateTargetOptions);
+            }
+        });
+    </script>
+    <script>
+        let pollInterval;
+        // ... (rest of simple script)
+
+        function startAnalysis() {
+            // Get Config Values
+            const targetColSelect = document.getElementById('targetCol');
+            const targetCol = targetColSelect ? targetColSelect.value : null;
+
+            // const taskTypeInputs = document.getElementsByName('taskType');
+            const taskType = 'Classification'; // Enforcing Classification Mode
+            /*
+            for (const input of taskTypeInputs) {
+                if (input.checked) {
+                    taskType = input.value;
+                    break;
+                }
+            }
+            */
+
+            if (!targetCol) {
+                alert("Lütfen bir 'Hedef Kolon' seçiniz.");
+                return;
+            }
+
+            // Get Dropped Cols
+            const dropCols = [];
+            const checkBoxes = document.getElementsByName('dropCols');
+            for (const box of checkBoxes) {
+                if (box.checked) {
+                    dropCols.push(box.value);
+                }
+            }
+
+            // UI Updates
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('btnText').innerText = "İşleniyor...";
+            document.getElementById('statusIndicator').className = "flex h-2 w-2 rounded-full bg-yellow-500 animate-pulse";
+
+            // Show processing, hide others
+            const resultsArea = document.getElementById('resultsArea');
+            if (resultsArea) resultsArea.style.display = 'none';
+
+            const placeholder = document.getElementById('placeholderArea');
+            if (placeholder) placeholder.style.display = 'none';
+
+            document.getElementById('processingState').classList.remove('hidden');
+
+            // Call API
+            const createCharts = document.getElementById('createCharts').checked;
+
+            fetch('/start_analysis', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    'target_col': targetCol,
+                    'task_type': taskType,
+                    'drop_cols': dropCols,
+                    'create_charts': createCharts
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'started') {
+                        // Start polling logs
+                        pollInterval = setInterval(updateLogs, 1000);
+                    } else {
+                        alert(data.error || 'Bir hata oluştu.');
+                        resetUI();
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("Sunucu hatası.");
+                    resetUI();
+                });
+        }
+
+        function updateLogs() {
+            fetch('/get_logs')
+                .then(response => response.json())
+                .then(data => {
+                    // Update Logs UI
+                    const terminal = document.getElementById('logContent');
+                    terminal.innerHTML = "";
+
+                    data.logs.forEach(log => {
+                        const div = document.createElement('div');
+                        div.className = "flex gap-2";
+                        div.innerHTML = `<span class="text-[#637588]">></span><span class="text-white">${log}</span>`;
+                        terminal.appendChild(div);
+                    });
+
+                    // Auto scroll
+                    const container = document.getElementById('logTerminal');
+                    container.scrollTop = container.scrollHeight;
+
+                    // Check Status
+                    if (data.status === 'completed') {
+                        clearInterval(pollInterval);
+                        document.getElementById('statusIndicator').className = "flex h-2 w-2 rounded-full bg-green-500";
+                        // Reload to show results
+                        window.location.reload();
+                    } else if (data.status === 'error') {
+                        clearInterval(pollInterval);
+                        document.getElementById('statusIndicator').className = "flex h-2 w-2 rounded-full bg-red-500";
+                        alert("İşlem sırasında hata oluştu.");
+                        resetUI();
+                    }
+                });
+        }
+
+        function resetUI() {
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('btnText').innerText = "Analizi Başlat";
+            document.getElementById('processingState').classList.add('hidden');
+
+            const placeholder = document.getElementById('placeholderArea');
+            if (placeholder) placeholder.style.display = 'flex';
+        }
+    </script>
+</body>
+
+</html>

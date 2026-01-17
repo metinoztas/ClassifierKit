@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Veri Görselleştirme</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1a242d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-[#f6f7f8] dark:bg-background-dark text-[#111418] dark:text-white font-display min-h-screen p-6">
+
+    <div class="max-w-[1200px] mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold">Veri Analizi Grafikleri</h1>
+            <a href="/"
+                class="bg-[#f3f4f6] dark:bg-[#283039] hover:bg-[#e5e7eb] dark:hover:bg-[#3e4a56] px-5 py-2.5 rounded-lg text-sm font-bold transition-colors">
+                ← Panele Dön
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8">
+            {% for chart in charts %}
+            <div
+                class="rounded-xl bg-white dark:bg-surface-dark border border-[#e5e7eb] dark:border-[#283039] p-6 shadow-sm">
+                <h3 class="font-bold text-lg mb-4">{{ chart.title }}</h3>
+                <div class="w-full overflow-hidden rounded-lg border border-[#e5e7eb] dark:border-[#283039]">
+                    <img src="{{ url_for('static', filename=chart.file) }}"
+                        class="w-full h-auto object-contain max-h-[600px]">
+                </div>
+            </div>
+            {% endfor %}
+
+            {% if not charts %}
+            <div class="text-center py-20 text-gray-500">
+                <p>Henüz grafik oluşturulmadı.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+
+</html>

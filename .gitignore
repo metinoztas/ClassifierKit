@@ -1,0 +1,7 @@
+.env
+__pycache__/
+.venv/
+uploads/
+models/
+static/analysis_results/
+*.log
