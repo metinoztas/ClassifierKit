@@ -34,7 +34,7 @@ Bu proje, veri bilimi ve makine öğrenmesi alanındaki yetkinliklerimi gelişti
 4. **Sonuçlar:** İşlem bittiğinde en iyi modeli, performans metriklerini ve oluşturulan grafikleri inceleyin.
 5. **İndirme:** "En İyi Modeli İndir" butonu ile modeli kaydedin.
 
-## Teknoloji Yığını
+## Teknolojiler
 - **Backend:** Python, Flask
 - **AutoML:** PyCaret
 - **Veri İşleme:** Pandas, NumPy
