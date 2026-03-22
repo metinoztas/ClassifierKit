@@ -1,4 +1,6 @@
 
+import matplotlib
+matplotlib.use('Agg')  # Must be set before importing pyplot — prevents tkinter "main thread" crash
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os

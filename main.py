@@ -1,4 +1,7 @@
 
+import matplotlib
+matplotlib.use('Agg')  # MUST be first — prevents "RuntimeError: main thread is not in main loop"
+
 from flask import Flask, render_template, request, redirect, url_for, flash, send_file, jsonify, send_from_directory
 import os
 import shutil

@@ -1,3 +1,6 @@
+import matplotlib
+matplotlib.use('Agg')  # Must be set before pycaret/pyplot — prevents tkinter "main thread" crash
+
 from pycaret.classification import *
 import pandas as pd
 import os
